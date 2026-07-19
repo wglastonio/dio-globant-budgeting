@@ -1,0 +1,20 @@
+services:
+  database:
+    image: mysql:9.7
+    environment:
+      MYSQL_DATABASE: transactions
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: app-globant
+      MYSQL_PASSWORD: app-globant
+    ports:
+      - "3307:3306"
+    volumes:
+      - transaction_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "app-globant", "-papp-globant"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  transaction_data:
